@@ -4,11 +4,11 @@ This study tests whether riverine forest, mangrove, floodplain wetland and dry w
 
 ![Map of predicted riverine forest, mangrove, floodplain wetland and dry woodland in the lower Tana River and delta](outputs/final_map.png)
 
-*Predicted class for each 60 m cell that EMIT saw clearly on 16 October 2024. Dark grey marks vegetation with no clear EMIT data that day.*
+*Predicted class for each 60 m cell inside the study boundary, 2024. The map uses Sentinel-2 and radar, because EMIT could not see the whole area.*
 
 ## Main findings
 
-Results use the EMIT scene of 16 October 2024 and 1,600 labelled points (400 per class) in 77 spatial blocks of 5 km. All scores are measured on places held out from training.
+The sensor comparison uses the EMIT scene of 16 October 2024 and 1,600 labelled points (400 per class) in 77 spatial blocks of 5 km. All scores are measured on places held out from training.
 
 1. **The four classes can be separated well against the proxy labels.** A linear discriminant on EMIT alone reaches a macro F1 of 0.96 (90% interval 0.88-0.97).
 2. **EMIT classifies better than Sentinel-2.** The macro F1 gain is 0.064 with a linear discriminant (90% interval 0.034-0.100) and 0.034 with a random forest (0.005-0.068).
@@ -47,35 +47,77 @@ Median Jeffries-Matusita distance on held-out areas, from 0 (identical) to 2 (fu
 
 ![Separability of each class pair for the three sensors](outputs/fig5_sensor_comparison.png)
 
-### Mapped area
+### Final map
 
-| Class | Mapped area (km²) | Of which within 5 km of the main river (km²) |
+EMIT had no clear view of 46% of the vegetation in the original rectangle, and adding every other EMIT date still left gaps. The final map therefore uses a random forest on three seasons of Sentinel-2 plus Sentinel-1 radar. Only 0.2% of the vegetation inside the study boundary is now unmapped.
+
+The map covers a boundary drawn around the river and delta, not a rectangle: land within 5 km of the main channel, plus the connected delta lowland below 15 m. It contains 93% of the land in the Tana River Delta Ramsar site. The 15 m limit was chosen by comparing limits with that site, so the match is a design choice, not an independent test.
+
+| Class | Inside the study boundary (km²) | Of which in the Ramsar site (km²) |
 |---|---|---|
-| Riverine forest | 438 | 293 |
-| Mangrove | 21 | 3 |
-| Floodplain wetland | 237 | 115 |
-| Dry woodland | 2,044 | 458 |
-| Vegetation not mapped (no clear EMIT data) | 2,305 | 285 |
+| Riverine forest | 436 | 263 |
+| Mangrove | 36 | 33 |
+| Floodplain wetland | 319 | 232 |
+| Dry woodland | 813 | 415 |
+| Other grassland (not classified) | 333 | 250 |
+| Other land cover and water | 165 | 100 |
+| Vegetation with no data | 3 | 3 |
+| **Total** | **2,105** | **1,295** |
 
-These are pixel counts, not accuracy-adjusted estimates. Read the map with these cautions:
+These are pixel counts, not accuracy-adjusted estimates.
 
-- **It is incomplete.** EMIT had no clear view of 46% of the vegetation in scope, mostly in the north-east.
-- **"Riverine forest" means spectrally similar to the labelled riverine forest.** About a third of it lies more than 5 km from the main river, so some is probably other dense tree cover.
-- **Dry woodland is mostly extrapolated.** Most of its labelled points are in the south-west corner of the study area.
-- **Stripes along the north-east edge of the EMIT scene** are probably sensor artefacts, not real forest.
+#### How reliable is it?
+
+Scores are F1 on held-out 5 km blocks, against the proxy labels.
+
+| Tested on | Points | Macro F1 | Riverine forest | Mangrove | Floodplain wetland | Dry woodland |
+|---|---|---|---|---|---|---|
+| All labelled points | 3,861 | 0.93 | 0.90 | 0.97 | 0.93 | 0.91 |
+| Inside the study boundary | 2,848 | 0.79 | 0.93 | 0.97 | 0.94 | **0.33** |
+| Inside the boundary, missed by EMIT | 486 | 0.73 | 0.90 | 0.77 | 0.91 | **0.33** |
+
+- **Dry woodland is the weak class.** It is the largest class on the map, but only 53 labelled points fall inside the boundary, because the label rule needs land far from the river. Its low score there is itself uncertain, but do not rely on the dry woodland area.
+- **The map and EMIT agree on 74% of the cells EMIT saw.** Agreement is lowest for cells mapped as floodplain wetland (47%).
+- **Mangrove is mapped more widely than in Global Mangrove Watch 2020.** The map finds 72% of that dataset's mangrove, but only 49% of the mangrove mapped here appears in it.
+- **"Riverine forest" means similar to the labelled riverine forest.** Some, such as the dense cover along the coast, is probably another type of forest or thicket.
 - **Cropland, dry grassland, bare and built land are not classified,** because no class was defined for them.
+
+### Comparison with published figures
+
+![Mapped area of each class beside published figures](outputs/fig7_literature.png)
+
+| Class | This map (km²) | Published (km²) |
+|---|---|---|
+| Riverine forest | 436 | 323 ([Land Use Plan 2014][lup]); 37 in about 71 separate patches ([KBA 6413][kba1]) |
+| Mangrove | 36 | 84 ([Land Use Plan 2014][lup]); 25 inside this boundary ([Global Mangrove Watch 2020][gmw]) |
+| Floodplain wetland | 319 | 508 floodplain grassland ([Land Use Plan 2014][lup]); about 670 seasonally flooded grassland ([KBA 6412][kba2]); over 300 flooded in non-extreme years ([Leauthaud et al. 2013][flood]) |
+| Dry woodland | 813 | 400 thicket and scrub ([Land Use Plan 2014][lup]) |
+
+Years, boundaries and class definitions differ, so only the general size is comparable. The Land Use Plan covers 2,250 km² and its figures come from a later project document that reproduces them.
+
+- **Floodplain wetland** is close to the flood-extent study and below the grassland figures. Much of the difference may be the 333 km² of grassland left unclassified here.
+- **Riverine forest** is above both published figures, which suggests this map includes other dense tree cover.
+- **Mangrove** falls between the two published figures.
+- **Dry woodland** is twice the published figure. The boundary here includes more dry land upstream, and this is also the least reliable class.
+
+[lup]: https://cdn.climatepolicyradar.org/navigator/KEN/2016/enhancing-integrated-natural-resource-management-to-arrest-and-reverse-current-trends-in-biodiversity-loss-and-land-degradation-for-increased-ecosystem-services-in-the-tana-delta-kenya_095e3c2f56888b4b6759d1400d8e4640.pdf
+[kba1]: https://www.keybiodiversityareas.org/site/factsheet/6413
+[kba2]: https://www.keybiodiversityareas.org/site/factsheet/6412
+[gmw]: https://doi.org/10.3390/rs14153657
+[flood]: https://doi.org/10.5194/hess-17-3059-2013
 
 ## Method
 
 | Step | What is done |
 |---|---|
-| Area | 40.00-40.60 E, 2.75-1.80 S, on a 60 m grid in UTM 37S (EPSG:32737) |
+| Sampling area | 40.00-40.60 E, 2.75-1.80 S, on a 60 m grid in UTM 37S (EPSG:32737) |
+| Map area | Within 5 km of the main channel, plus connected lowland below 15 m, smoothed |
 | Labels | Rules on ESA WorldCover 2021, MERIT Hydro, JRC Global Surface Water and Landsat mangroves |
 | EMIT date | The date with enough clear points in the most classes; 37 dates were checked |
 | Sentinel-2 | Cloud-masked median, 45 days either side of the EMIT date, averaged to 60 m |
 | Sentinel-1 | Dry-season and wet-season median backscatter, used only in classification |
 | Separability | M-statistic, Bhattacharyya, Jeffries-Matusita and Transformed Divergence |
-| Final map | The linear discriminant on EMIT, refitted on all points and applied to trees, shrubs, wetland, mangrove and flood-prone grassland |
+| Final map | A random forest on three seasons of Sentinel-2 plus Sentinel-1, trained on all labelled points and applied to trees, shrubs, wetland, mangrove and flood-prone grassland |
 | Validation | Whole 5 km blocks are held out, so nearby pixels never sit in both training and test sets |
 
 Label rules:
@@ -100,7 +142,7 @@ Open [tana_delta_separability.ipynb](tana_delta_separability.ipynb) and run all 
 python -m nbconvert --to notebook --execute --inplace tana_delta_separability.ipynb
 ```
 
-A full run takes roughly 5 to 15 minutes, depending on how busy Earth Engine is. Results are saved to `outputs/`, replacing the files already there.
+A full run takes about 20 minutes, or longer when Earth Engine is busy or your project is over its free quota. Results are saved to `outputs/`, replacing the files already there.
 
 To try the code without an Earth Engine account, set `TANA_SOURCE=demo`. This uses invented data, writes to `outputs_demo/` and stamps every figure SYNTHETIC. The final map is skipped in this mode.
 
@@ -110,8 +152,12 @@ If you see "Caller does not have required permission to use project", the signed
 
 | File in `outputs/` | Contents |
 |---|---|
-| `final_map.png` | Predicted class for every clear EMIT cell |
-| `map_areas.csv` | Mapped area per class, in total and within 5 km of the main river |
+| `final_map.png` | Predicted class inside the study boundary |
+| `study_boundary.geojson` | The study boundary |
+| `map_areas.csv` | Mapped area per class, in the boundary and in the Ramsar site |
+| `map_validation.csv` | Held-out scores for the map model |
+| `map_checks.csv` | Coverage, and agreement with EMIT and Global Mangrove Watch |
+| `literature_comparison.csv`, `fig7_literature.png` | Mapped areas beside published figures |
 | `fig1_map.png` | Labelled sample points over a Sentinel-2 false-colour image |
 | `fig2_spectra.png` | Mean spectrum of each class |
 | `fig3_emit_heatmap.png`, `fig4_s2_heatmap.png` | Separability at each wavelength |

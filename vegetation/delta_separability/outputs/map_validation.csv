@@ -1,0 +1,4 @@
+tested_on,points,macro_F1,F1 Riverine forest,F1 Mangrove,F1 Floodplain wetland,F1 Dry woodland,dry_woodland_points
+All labelled points,3861,0.928,0.898,0.974,0.927,0.911,995
+Inside the study boundary,2848,0.793,0.925,0.974,0.941,0.331,53
+"Inside the boundary, missed by EMIT",486,0.731,0.903,0.774,0.912,0.333,37
