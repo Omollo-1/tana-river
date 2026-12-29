@@ -20,7 +20,10 @@ See the [soil loss README](rusle/) for the method and limits, and [priorities](p
 
 ![Map of forest and wetland types in the lower Tana River and delta](vegetation/delta_separability/outputs/final_map.png)
 
-@@DELTA@@
+- The map covers 2,105 km² around the river and delta: 436 km² of riverine forest, 36 km² of mangrove, 319 km² of floodplain wetland and 813 km² of dry woodland.
+- Riverine forest, mangrove and wetland score well against rule-based labels on held-out places (F1 of 0.93 or more). Dry woodland is unreliable near the river (F1 0.33, from only 53 points).
+- The hyperspectral sensor EMIT separates the classes better than Sentinel-2, but clouds and coverage leave gaps, so the map uses Sentinel-2 and radar.
+- [Published areas](vegetation/delta_separability/README.md#comparison-with-published-figures) vary widely. This map shows more riverine forest and dry woodland than they do, and its mangrove and wetland areas fall within their range.
 
 See the [delta study README](vegetation/delta_separability/) for scores, checks and limits.
 
@@ -28,7 +31,7 @@ See the [delta study README](vegetation/delta_separability/) for scores, checks 
 
 | | Upper Tana | Lower Tana and delta |
 |---|---|---|
-| **Area** | 17,649 km² above Grand Falls | @@AREA@@ km² around the river and delta |
+| **Area** | 17,649 km² above Grand Falls | 2,105 km² around the river and delta |
 | **Boundary file** | [upper_tana.geojson](aoi/upper_tana.geojson) | [study_boundary.geojson](vegetation/delta_separability/outputs/study_boundary.geojson) |
 | **Grid** | 250 m, UTM 37S (EPSG:32737) | 60 m, UTM 37S (EPSG:32737) |
 | **Period** | 2000, 2005, 2010, 2015, 2020 and 2025, each using the three years ending in it | 2024 |

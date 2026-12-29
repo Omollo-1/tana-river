@@ -1,0 +1,14 @@
+check,value
+"Study boundary area, km2",2104.7
+"Share of Ramsar site land inside the boundary, %",93.1
+"In-scope vegetation with no prediction, %",0.2
+"Mapped cells where the top class got under half the votes, %",9.5
+"In-scope vegetation EMIT saw clearly, %",77.2
+"Agreement with the EMIT map, all classes, %",74.3
+"Agreement with the EMIT map, cells mapped as riverine forest, %",76.0
+"Agreement with the EMIT map, cells mapped as mangrove, %",78.0
+"Agreement with the EMIT map, cells mapped as floodplain wetland, %",47.4
+"Agreement with the EMIT map, cells mapped as dry woodland, %",83.9
+"Global Mangrove Watch 2020 area inside the boundary, km2",24.6
+"Mapped mangrove that Global Mangrove Watch also shows, %",49.3
+"Global Mangrove Watch cells mapped as mangrove here, %",72.2
