@@ -6,3 +6,4 @@ numpy>=2.4
 matplotlib>=3.10
 nbconvert>=7.16
 ipykernel>=7.1
+pyproj>=3.7
