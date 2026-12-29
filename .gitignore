@@ -1,0 +1,22 @@
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local settings and credentials
+.env
+ee_project.txt
+
+# Synthetic test results: never commit these alongside real ones
+outputs_demo/
+
+# Large geodata: keep in Earth Engine or cloud storage
+*.tif
+*.tiff
+*.nc
+
+# Operating system files
+.DS_Store
+Thumbs.db
